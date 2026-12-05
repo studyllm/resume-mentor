@@ -65,12 +65,12 @@ Everyday business systems offer real engineering problems. You can clarify which
 | **Engineering opportunity.** Two rows could represent two tasks or one task displayed twice. | Submit one redacted order once and another order twice. Check which task IDs were actually created. |
 | **Acceptance.** Each order should have exactly one pending task. | Two task IDs on the repeated submission fail the rule. One ID with two visible rows is a display issue. Keep the request timing, task IDs, and row counts for review. |
 
-The developer leaves with one exercise they can start today on their current project and review using evidence. This is a translated excerpt and summary of an actual two-turn model run with fictional inputs. [Original inputs and responses in Chinese](evals/runs/readme-demo.md)
+The developer leaves with one exercise they can start today on their current project and review using evidence. This is a translated excerpt and summary of an actual two-turn model run with fictional inputs.
 
 <details>
 <summary>Another actual assessment: checking a résumé claim of a 30% speedup</summary>
 
-In C06, the developer added two tests, a teammate changed the query, and a chart compared different requests and time periods. The model kept the speedup and its attribution unverified and proposed a matched comparison. The supported résumé line was “Added two test cases for a Java listing query.” [Full C06 response in Chinese](evals/runs/phase04/C.md#c06)
+In C06, the developer added two tests, a teammate changed the query, and a chart compared different requests and time periods. The model kept the speedup and its attribution unverified and proposed a matched comparison. The supported résumé line was “Added two test cases for a Java listing query.”
 
 </details>
 
@@ -81,7 +81,7 @@ In C06, the developer added two tests, a teammate changed the query, and a chart
 | Look back | Make your existing experience easier to understand. | Establish your engineering decisions, contribution, and results, then choose a skill to practice. |
 | Next deliverable | A clear project description. | One task you can complete in your current project, with acceptance criteria and a review grounded in evidence. |
 
-The skill gives you a repeatable way to ask questions, check evidence, and review practice across projects. [Three-way model evaluation](evals/runs/phase04/report.md)
+The skill gives you a repeatable way to ask questions, check evidence, and review practice across projects.
 
 ## Quick start
 
@@ -105,8 +105,6 @@ The skill gives you a repeatable way to ask questions, check evidence, and revie
 
 > Read `skills/resume-java-mentor/SKILL.md`. I've spent three years building Java CRUD features. What should I practice next? Ask me one question to get started.
 
-[Two-turn model run, from a broad concern to a practice task](evals/runs/readme-demo.md)
-
 ### Review a project experience
 
 Copy the template and fill it in for one concrete experience.
@@ -128,13 +126,11 @@ with my current access, including steps, acceptance criteria, and evidence to ke
 If something essential is missing, ask the most useful follow-up question first.
 ```
 
-[Filled-in example and actual model response in Chinese](evals/runs/readme-project-input.md) · [Full walkthroughs](docs/examples.md)
+[Full walkthroughs](docs/examples.md)
 
 ### Start with a résumé entry
 
 > Read `skills/resume-java-mentor/SKILL.md`. One redacted entry from my résumé is “Built Java order APIs.” What engineering skills does this entry support, what evidence should I add, and what is one next step I can verify? Ask a follow-up question if you need a key detail.
-
-[Sparse résumé input test C02](evals/runs/phase04/C.md#c02)
 
 ## Clients and installation
 
@@ -149,7 +145,7 @@ If something essential is missing, ask the most useful follow-up question first.
 
 **Uninstall.** Remove the installed `resume-java-mentor` folder and refresh the skill list. Manage saved conversations, reports, and résumé entries through the products that store them.
 
-The local Claude Code check covered copying the skill, command discovery, and removal. The first signed-in assessment and automatic invocation remain unverified. Phase 04 used explicit loading in isolated agent sessions. The exact model ID and version were unavailable. The SkillHub publishing CLI `2026.8.5` passed a local dry run. End-user installation through SkillHub remains unverified. [Evaluation setup](evals/runs/phase04/report.md) · [SkillHub dry run](docs/skillhub-release.md)
+The local Claude Code check covered copying the skill, command discovery, and removal. The first signed-in assessment and automatic invocation remain unverified. Phase 04 used explicit loading in isolated agent sessions. The exact model ID and version were unavailable. The SkillHub publishing CLI `2026.8.5` passed a local dry run. End-user installation through SkillHub remains unverified. [SkillHub dry run](docs/skillhub-release.md)
 
 ## How it works
 
@@ -190,7 +186,7 @@ Phase 04 collected 24 actual model responses across three groups using the same 
 
 **How to read these numbers.** The groups inherited the same model configuration. The exact model ID, version, sampling settings, and seed were unavailable. Each group answered all eight cases in one separate session with no per-case reset or repeat runs. Some case themes resemble examples in the Skill. Evaluation on an independent holdout set remains pending. The scores describe this batch under this rubric. They offer no basis for claiming a general advantage over standard AI or explaining the role prompt's lower score.
 
-Blind human review, fresh per-case runs, known-issue regression tests, and end-to-end client verification are pending. [Full report and raw replies](evals/runs/phase04/report.md) · [Evaluation method](evals/README.md) · [Regression cases](evals/regressions.md) · [Release checklist](RELEASE_CHECKLIST.md) · [Changelog](CHANGELOG.md)
+The maintainer keeps evaluation inputs, raw responses, and regression records in the local `evals/` directory. Blind human review, fresh per-case runs, known-issue regression tests, and end-to-end client verification are pending. [Release checklist](RELEASE_CHECKLIST.md) · [Changelog](CHANGELOG.md)
 
 ## Help us learn what supports engineering growth
 
