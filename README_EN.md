@@ -136,10 +136,12 @@ If something essential is missing, ask the most useful follow-up question first.
 
 | Client | Manual loading tested | Automatic discovery tested | Project installation entry point |
 | --- | --- | --- | --- |
-| Codex CLI | Pending | Pending | `.agents/skills/` · [Official guide](https://learn.chatgpt.com/docs/build-skills) |
+| Codex CLI | Explicit invocation produced an assessment | Discovered in an isolated project | `.agents/skills/` · [Official guide](https://learn.chatgpt.com/docs/build-skills) |
 | Claude Code `2.1.196` (Windows) | Model response pending sign-in | Detected after install and absent after removal | `.claude/skills/` · [Official guide](https://code.claude.com/docs/en/skills) |
 | Cursor | Pending | Pending | [Official Agent Skills announcement](https://cursor.com/changelog/2-4) |
 | OpenCode | Pending | Pending | `.opencode/skills/` · [Official guide](https://opencode.ai/docs/skills/) |
+
+Codex CLI could not start its local file tools in the Windows trial. You can save a Markdown summary and paste it into a later chat to continue. [File-tool fallback (Chinese)](docs/growth-journal.md#文件工具无法启动时)
 
 **Install.** Copy the entire `skills/resume-java-mentor/` folder into the client's project skill directory with `SKILL.md`, `references/`, and `assets/` together. Open your client from the target project. Enter `/resume-java-mentor` in Claude Code or select `$resume-java-mentor` in Codex. If it does not appear after reloading or reopening the session, try direct file loading as shown above.
 
@@ -159,7 +161,9 @@ The local Claude Code check covered copying the skill, command discovery, and re
   <p><strong>Verify and summarize</strong><br>Review the evidence and identify what you can apply elsewhere</p>
 </div>
 
-[Definitions of the three core competencies](skills/resume-java-mentor/references/competency-model.md) · [Full engineering walkthroughs](docs/examples.md)
+The current assessment covers three general engineering competencies: discovering problems, analyzing and improving them, and explaining and transferring engineering value. [Current assessment criteria](skills/resume-java-mentor/references/competency-model.md) · [Long-term Java backend competency map](docs/java-competency-map.md) · [Full engineering walkthroughs](docs/examples.md)
+
+**Pick up where you left off.** You can authorize the Skill to save redacted assessments, tasks, and reviews in `.mentor/` in a private workspace. When you authorize access in a new session, it can review your last task, obstacles, and evidence before adjusting your next step. [Local growth journal guide in Chinese](docs/growth-journal.md)
 
 ## Resume Engineering ecosystem
 
@@ -170,13 +174,13 @@ Resume Mentor works independently and can draft résumé text in the conversatio
 
 ## Scope, privacy, and limits
 
-Each session focuses on one real Java backend experience. Years of experience, résumé omissions, and lack of high-concurrency or distributed work alone cannot establish a skill gap. Inconclusive assessments are valid. Share only redacted material you are authorized to use. Your client and model provider govern data handling and retention. [Product scope](docs/product-scope.md) · [Privacy notes](PRIVACY.md)
+The current version provides project-level assessments. Each session uses one real Java backend experience, the developer's goals, and their actions to choose one task that can test a growth direction. Longer-term individual assessments require comparable evidence from different incidents. Years of experience, résumé omissions, and lack of high-concurrency or distributed work alone cannot establish a skill gap. Inconclusive assessments are valid. Share only redacted material you are authorized to use. Your client and model provider govern data handling and retention. [Product scope](docs/product-scope.md) · [Privacy notes](PRIVACY.md)
 
 ## Evaluation and release status
 
 `v0.1.0` is pending release. We're testing whether a structured assessment helps Java backend developers set practice tasks they can carry out and verify.
 
-Phase 04 collected 24 actual model responses across three groups using the same eight fictional cases. A model scored all responses with the same rubric and knew which group each response came from.
+Phase 04 is the baseline from before the assessment scope was clarified. It collected 24 actual model responses across three groups using the same eight fictional cases. A model scored all responses with the same rubric and knew which group each response came from.
 
 | Setup | Exploratory model review mean (out of 100) |
 | --- | ---: |
@@ -188,8 +192,10 @@ Phase 04 collected 24 actual model responses across three groups using the same 
 
 The maintainer keeps evaluation inputs, raw responses, and regression records in the local `evals/` directory. Blind human review, fresh per-case runs, known-issue regression tests, and end-to-end client verification are pending. [Release checklist](RELEASE_CHECKLIST.md) · [Changelog](CHANGELOG.md)
 
+**Growth outcomes with real users have yet to be studied.** Phase 04 measured the quality of assessment responses to fictional cases. The next step is a voluntary pilot that records how participants worked before the exercise, what they actually did, and whether they can apply the method independently in another situation. [Growth pilot and follow-up template (Chinese)](docs/growth-outcomes-pilot.md)
+
 ## Help us learn what supports engineering growth
 
-We invite Java business application developers to try the skill with one experience. Tell us which judgment gave you a new insight, which claim lacked evidence, what you would actually try, and where you got stuck. Please include your client version, whether you could find the installed skill, and whether your first assessment gave you a workable next step. This helps us understand installation and first-assessment completion.
+If you develop Java business applications, try the Skill with one redacted project experience. You can share first-use feedback or try one engineering exercise and come back to discuss the results and obstacles. To volunteer, simply express interest and keep your project materials in a private workspace. [How to take part (Chinese)](docs/growth-outcomes-pilot.md#如何参与)
 
 Once [GitHub Issues](https://github.com/studyllm/resume-mentor/issues/new/choose) is enabled, share feedback or volunteer a case for testing. Prepare your input using the [bug report](.github/ISSUE_TEMPLATE/01-bug.md) or [improvement request](.github/ISSUE_TEMPLATE/02-improvement.md) template. Use fictional or approved redacted materials in public. [Contribution guide](CONTRIBUTING.md)

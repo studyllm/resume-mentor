@@ -135,10 +135,12 @@ Skill 把追问、证据判断和复盘串成可重复的流程。换一段项�
 
 | 客户端 | 手动加载实测 | 自动发现实测 | 项目级安装入口 |
 | --- | --- | --- | --- |
-| Codex CLI | 待验证 | 待验证 | `.agents/skills/` · [官方文档](https://learn.chatgpt.com/docs/build-skills) |
+| Codex CLI | 显式调用已生成诊断 | 隔离项目已验证可发现 | `.agents/skills/` · [官方文档](https://learn.chatgpt.com/docs/build-skills) |
 | Claude Code `2.1.196`（Windows） | 诊断待验证，复测时未登录 | 已验证安装后可发现、移除后消失 | `.claude/skills/` · [官方文档](https://code.claude.com/docs/en/skills) |
 | Cursor | 待验证 | 待验证 | [官方 Agent Skills 说明](https://cursor.com/changelog/2-4) |
 | OpenCode | 待验证 | 待验证 | `.opencode/skills/` · [官方文档](https://opencode.ai/docs/skills/) |
+
+Codex CLI 在本次 Windows 试跑中无法启动本地文件工具，可以在对话中保存和接续 Markdown 摘要。 [文件故障时如何继续](docs/growth-journal.md#文件工具无法启动时)
 
 **安装**　把整个 `skills/resume-java-mentor/` 复制到客户端的项目级安装目录，保留 `SKILL.md`、`references/` 和 `assets/`。从目标项目打开客户端。Claude Code 输入 `/resume-java-mentor`，Codex 选择 `$resume-java-mentor`。刷新或重开会话后仍找不到时，可尝试快速体验中的文件读取方式。
 
@@ -158,7 +160,9 @@ Claude Code 的本地检查覆盖了复制、命令发现和移除。登录后�
   <p><strong>验证与总结</strong><br>对照证据复盘成果，提炼可复用的经验</p>
 </div>
 
-[三项核心诊断能力的定义](skills/resume-java-mentor/references/competency-model.md) · [完整专业案例](docs/examples.md)
+当前围绕问题发现、分析与改善、技术价值总结与迁移三项通用工程能力开展诊断。 [当前诊断标准](skills/resume-java-mentor/references/competency-model.md) · [Java 后端长期能力地图](docs/java-competency-map.md) · [完整专业案例](docs/examples.md)
+
+**下次接着练。** 你可以授权 Skill 把脱敏诊断、练习和复盘保存在私有工作区的 `.mentor/`。新会话经授权读取档案后，会先回看上次的任务、障碍和证据，再调整下一步。 [本地成长档案用法](docs/growth-journal.md)
 
 ## Resume Engineering 生态协同
 
@@ -169,13 +173,13 @@ Resume Mentor 可独立使用，也能在对话中交付简历草稿。自动同
 
 ## 适用范围、隐私与局限
 
-每次聚焦一段真实 Java 后端经历。简历缺项、年限和缺少高并发或分布式经验不能单独支持能力判断。材料不足时允许给出“无法判断”。请只分享有权使用的脱敏材料。数据传输和保留取决于客户端和模型服务。 [产品范围](docs/product-scope.md) · [隐私说明](PRIVACY.md)
+当前版本做项目级诊断。每次聚焦一段真实 Java 后端经历，结合用户目标和本人行为，选一项能验证成长方向的工程实践。长期的个人级诊断需要不同事件中的可比证据。简历缺项、年限和缺少高并发或分布式经验不能单独支持能力判断。材料不足时允许给出“无法判断”。请只分享有权使用的脱敏材料。数据传输和保留取决于客户端和模型服务。 [产品范围](docs/product-scope.md) · [隐私说明](PRIVACY.md)
 
 ## 评测与项目状态
 
 `v0.1.0` 处于发布准备阶段。我们正在验证，结构化的成长诊断能否帮助 Java 后端开发者获得更可执行、可验收的实践指导。
 
-Phase 04 使用同一组 8 个虚构案例进行三组对照，取得 24 条实际模型回复。评审模型采用同一评分标准，评分时知道回复所属组别。
+Phase 04 是能力模型边界调整前的评测基线。三组使用同一组 8 个虚构案例，取得 24 条实际模型回复。评审模型采用同一评分标准，评分时知道回复所属组别。
 
 | 实验方式 | 探索性模型初审均分（满分 100） |
 | --- | ---: |
@@ -187,8 +191,10 @@ Phase 04 使用同一组 8 个虚构案例进行三组对照，取得 24 条实�
 
 评测输入、原始回复和回归记录保存在维护者的本地 `evals/` 目录。人工盲评、逐案例复跑、已知问题回归和客户端端到端验证仍待完成。 [发布清单](RELEASE_CHECKLIST.md) · [变更日志](CHANGELOG.md)
 
+**真实用户成长验证尚未开展。** Phase 04 衡量虚构案例上的诊断回复质量。下一步通过自愿试用记录实践前的做法、实际执行结果，以及用户能否在另一处场景独立应用所学方法。 [成长价值试点与回访记录](docs/growth-outcomes-pilot.md)
+
 ## 一起探索工程师成长
 
-欢迎长期做 Java 业务开发的同学，用一段经历参与首批试用。我们想知道：**哪条判断带来了新认识，哪条缺少依据，哪项建议值得你动手，下一步又卡在哪里？** 反馈时请注明客户端和版本、安装后是否能找到 Skill，以及首次诊断是否给出了你能执行的下一步。我们会重点用这些反馈了解安装和首次诊断的完成情况。
+欢迎长期做 Java 业务开发的同学，带一段脱敏经历试用。可以只反馈首次体验，也可以选做一项工程练习，带着结果和遇到的障碍回来复盘。报名时只需表达意愿，项目材料留在私有工作区。 [试点参与方式](docs/growth-outcomes-pilot.md#如何参与)
 
 仓库启用 Issues 后，可在 [GitHub Issues](https://github.com/studyllm/resume-mentor/issues/new/choose)提交诊断反馈或申请参与案例试用。可先用[问题报告](.github/ISSUE_TEMPLATE/01-bug.md)或[改善建议](.github/ISSUE_TEMPLATE/02-improvement.md)整理复现步骤。公开材料请使用虚构或获准公开的脱敏信息。 [贡献指南](CONTRIBUTING.md)
