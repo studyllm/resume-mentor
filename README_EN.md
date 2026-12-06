@@ -91,7 +91,7 @@ A quick assessment can use a full résumé or an authorized Java workspace. A de
 
 ## Evaluation and release status
 
-`v0.2.0` is a release candidate. The text-based evaluation covered 15 fictional cases across four groups, with a candidate rerun and an initial review of twelve earlier cases. The candidate gave first-turn advice linked to the supplied materials and a way to verify it. Native Windows Codex CLI file loading, public installation, and blind user review are pending. The maintainer keeps raw outputs in the local `evals/` directory. [Release checklist](RELEASE_CHECKLIST.md) · [Changelog](CHANGELOG.md)
+`v0.2.0` is a release candidate. The text-based evaluation covered 15 fictional cases across four groups, with a candidate rerun and an initial review of twelve earlier cases. The candidate gave first-turn advice linked to the supplied materials and a way to verify it. Native Windows Codex CLI file loading, public installation, and blind user review are pending. The maintainer keeps raw outputs in the local `evals/` directory. [Evaluation summary and cases](docs/evaluation/phase05.md) · [Release checklist](RELEASE_CHECKLIST.md) · [Changelog](CHANGELOG.md)
 
 ## Help us learn what supports engineering growth
 
