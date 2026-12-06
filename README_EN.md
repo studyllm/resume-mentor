@@ -6,7 +6,7 @@
   <a href="https://agentskills.io/specification">Agent Skills</a> ·
   Java ·
   <a href="LICENSE">MIT License</a> ·
-  <a href="CHANGELOG.md">v0.1.0</a>
+  <a href="CHANGELOG.md">v0.2.0 candidate</a>
 </p>
 
 ---
@@ -32,105 +32,30 @@
   <a href="README.md">简体中文</a>
 </p>
 
-## After a few years in Java, what should you practice next?
-
-**Resume Mentor is an open-source AI engineering mentor for Java backend developers in the Resume Engineering ecosystem.** After years of shipping business features, does your résumé still say “built APIs”?
-
-- You've delivered plenty of CRUD features and struggle to name the engineering skills you gained.
-- You've studied caching, concurrency, and distributed systems and are unsure which ideas are worth applying at work.
-- You rarely review your engineering decisions with a senior colleague and want to know what to practice next.
-
-Everyday business systems offer real engineering problems. You can clarify which order status changes are valid, find out why two ledgers disagree, or measure how much work a query change saves. Resume Mentor helps you choose one problem worth working on and explain the business rule, your trade-offs, and the evidence behind the result.
-
-**Build your engineering skills by improving the project you're already working on.**
-
-## What Resume Mentor can do for you
-
-- **Identify what to practice.** Review one real experience and establish which skills you demonstrated, what deserves attention, and what evidence is missing.
-- **Find engineering opportunities.** Use routine business work to identify correctness, performance, or delivery problems worth verifying.
-- **Choose one achievable task.** Agree on what to do, what success looks like, and what evidence to keep within your current permissions.
-- **Review the result and capture its value.** Establish your contribution and the conditions for reuse. Turn confirmed results into résumé wording if useful.
-
 ## What an actual assessment looks like
 
-**Developer.** “I've worked in Java for five years. I deliver features independently, but it feels like I've been repeating the same CRUD work. My résumé just says ‘built the order module.’ I don't know what to practice next.”
+In a model run using a fictional order management case, Resume Mentor found four ways to build engineering skills through everyday work.
 
-**Mentor's follow-up.** “Can you recall a time when the order module behaved differently from what the business expected and you checked it yourself?”
-
-**The developer adds context.** Each order should have one pending approval task. They owned the API and tested just the normal submission. After an operator mentioned clicking twice when the page stalled, the developer saw two list entries for one order. They can replay requests and inspect approval records in an approved test environment.
-
-| What the mentor identified | What the developer can practice |
+| Everyday work | What you can practice |
 | --- | --- |
-| **Growth priority.** The original acceptance checks missed repeated submissions. | Turn “one pending approval task per order” into a criterion that you can check. |
-| **Engineering opportunity.** Two rows could represent two tasks or one task displayed twice. | Submit one redacted order once and another order twice. Check which task IDs were actually created. |
-| **Acceptance.** Each order should have exactly one pending task. | Two task IDs on the repeated submission fail the rule. One ID with two visible rows is a display issue. Keep the request timing, task IDs, and row counts for review. |
+| Order cancellation | Check whether order and inventory state stay consistent in successful and failed cases |
+| Excel export | Compare time, memory, and output for full and batched reads |
+| Multi-condition searches | Inspect execution plans and scan volume across filter combinations |
+| Daily statistics | Set a business-day boundary and check reruns and failure recovery |
 
-The developer leaves with one exercise they can start today on their current project and review using evidence. This is a translated excerpt and summary of an actual two-turn model run with fictional inputs.
-
-<details>
-<summary>Another actual assessment: checking a résumé claim of a 30% speedup</summary>
-
-In C06, the developer added two tests, a teammate changed the query, and a chart compared different requests and time periods. The model kept the speedup and its attribution unverified and proposed a matched comparison. The supported résumé line was “Added two test cases for a Java listing query.”
-
-</details>
-
-## Résumé editing and engineering growth
-
-| | A typical goal of résumé editing | Resume Mentor's design goal |
-| --- | --- | --- |
-| Look back | Make your existing experience easier to understand. | Establish your engineering decisions, contribution, and results, then choose a skill to practice. |
-| Next deliverable | A clear project description. | One task you can complete in your current project, with acceptance criteria and a review grounded in evidence. |
-
-The skill gives you a repeatable way to ask questions, check evidence, and review practice across projects.
+The model recommended starting with order cancellation. Establish the expected state on failure, then check it against both a failed and a successful run. This is a summary of a candidate run with the Skill snapshot and fictional materials provided as text. [More examples](docs/examples.md)
 
 ## Quick start
 
-1. **Get the project.** If you already have a local copy, use it. After the repository is public, you can clone it with these commands.
+After installing the Skill, try any of these prompts.
 
-   ```sh
-   git clone https://github.com/studyllm/resume-mentor.git
-   cd resume-mentor
-   ```
-
-2. **Open the folder.** Open `resume-mentor` in an AI client that can read workspace files. See the next section for verification status.
-3. **Choose an input.** Share only redacted material you are authorized to use. Mark unknown details as pending.
-
-| How to start | When to use it |
+| Option | Prompt |
 | --- | --- |
-| [Start with one sentence](#start-with-one-sentence) | You haven't prepared any material yet. |
-| [Review a project experience](#review-a-project-experience) | You have a project in mind and want an engineering task to try. |
-| [Start with a résumé entry](#start-with-a-résumé-entry) | You want to know what an experience demonstrates and what to practice next. |
+| Try the demo | “Show me what Resume Mentor can do.” |
+| Analyze a résumé | Share a redacted résumé you are authorized to use and ask “Based on my résumé, what engineering skill should I practice next?” You can also use the [sample résumé](examples/resumes/sample-java-resume.md). |
+| Analyze a Java project | Open a project in a client with workspace file access and ask “Find three opportunities in this Java project to build my engineering skills.” You can also use the [sample project](examples/java-crud-demo/README.md). |
 
-### Start with one sentence
-
-> Read `skills/resume-java-mentor/SKILL.md`. I've spent three years building Java CRUD features. What should I practice next? Ask me one question to get started.
-
-### Review a project experience
-
-Copy the template and fill it in for one concrete experience.
-
-```text
-Read skills/resume-java-mentor/SKILL.md and help me review this Java project experience.
-
-- Years of Java development (optional):
-- Project and business goal:
-- My responsibilities and what I did:
-- Relevant technologies (optional):
-- Recent problem or observation:
-- Evidence, environment, and permissions available to me:
-- What I want to get better at:
-
-Identify the skills I've demonstrated, possible growth bottlenecks, and facts still
-to verify. Find one engineering opportunity and give me one task I can complete
-with my current access, including steps, acceptance criteria, and evidence to keep.
-If something essential is missing, ask the most useful follow-up question first.
-```
-
-[Full walkthroughs](docs/examples.md)
-
-### Start with a résumé entry
-
-> Read `skills/resume-java-mentor/SKILL.md`. One redacted entry from my résumé is “Built Java order APIs.” What engineering skills does this entry support, what evidence should I add, and what is one next step I can verify? Ask a follow-up question if you need a key detail.
+If this repository is already open, ask the client to load `skills/resume-java-mentor/SKILL.md`. Project analysis uses authorized file reads by default. [First use guide](docs/first-experience.md#first-use-guide) · [Advanced assessment and review](docs/advanced-usage.md#advanced-usage)
 
 ## Clients and installation
 
@@ -151,19 +76,7 @@ The local Claude Code check covered copying the skill, command discovery, and re
 
 ## How it works
 
-<div align="center">
-  <p><strong>Review a real project experience</strong><br>Establish what happened and where you got stuck</p>
-  <p>↓</p>
-  <p><strong>Identify a growth priority</strong><br>Check the evidence and pick one improvement worth testing</p>
-  <p>↓</p>
-  <p><strong>Set a practice task</strong><br>Agree on one achievable action and its acceptance criteria</p>
-  <p>↓</p>
-  <p><strong>Verify and summarize</strong><br>Review the evidence and identify what you can apply elsewhere</p>
-</div>
-
-The current assessment covers three general engineering competencies: discovering problems, analyzing and improving them, and explaining and transferring engineering value. [Current assessment criteria](skills/resume-java-mentor/references/competency-model.md) · [Long-term Java backend competency map](docs/java-competency-map.md) · [Full engineering walkthroughs](docs/examples.md)
-
-**Pick up where you left off.** You can authorize the Skill to save redacted assessments, tasks, and reviews in `.mentor/` in a private workspace. When you authorize access in a new session, it can review your last task, obstacles, and evidence before adjusting your next step. [Local growth journal guide in Chinese](docs/growth-journal.md)
+The Skill selects a demo, quick insight, deeper assessment, or practice review based on what you ask for. A first-use reply gives a direction, its evidence, and one validation step. A deeper assessment focuses on one experience and uses three engineering competencies to review your actual work. [Assessment criteria](skills/resume-java-mentor/references/competency-model.md) · [Local growth journal guide](docs/growth-journal.md)
 
 ## Resume Engineering ecosystem
 
@@ -174,25 +87,11 @@ Resume Mentor works independently and can draft résumé text in the conversatio
 
 ## Scope, privacy, and limits
 
-The current version provides project-level assessments. Each session uses one real Java backend experience, the developer's goals, and their actions to choose one task that can test a growth direction. Longer-term individual assessments require comparable evidence from different incidents. Years of experience, résumé omissions, and lack of high-concurrency or distributed work alone cannot establish a skill gap. Inconclusive assessments are valid. Share only redacted material you are authorized to use. Your client and model provider govern data handling and retention. [Product scope](docs/product-scope.md) · [Privacy notes](PRIVACY.md)
+A quick assessment can use a full résumé or an authorized Java workspace. A deeper assessment uses one real experience, your goals, and your actions to choose a practice task. Longer-term individual assessments require comparable evidence from different incidents. Years of experience, résumé omissions, and lack of high-concurrency or distributed work alone cannot establish a skill gap. Inconclusive assessments are valid. Share only redacted material you are authorized to use. Your client and model provider govern data handling and retention. [Product scope](docs/product-scope.md) · [Privacy notes](PRIVACY.md)
 
 ## Evaluation and release status
 
-`v0.1.0` is pending release. We're testing whether a structured assessment helps Java backend developers set practice tasks they can carry out and verify.
-
-Phase 04 is the baseline from before the assessment scope was clarified. It collected 24 actual model responses across three groups using the same eight fictional cases. A model scored all responses with the same rubric and knew which group each response came from.
-
-| Setup | Exploratory model review mean (out of 100) |
-| --- | ---: |
-| General AI | 86.09 |
-| Senior engineer role prompt | 82.03 |
-| Resume Mentor Skill | 97.34 |
-
-**How to read these numbers.** The groups inherited the same model configuration. The exact model ID, version, sampling settings, and seed were unavailable. Each group answered all eight cases in one separate session with no per-case reset or repeat runs. Some case themes resemble examples in the Skill. Evaluation on an independent holdout set remains pending. The scores describe this batch under this rubric. They offer no basis for claiming a general advantage over standard AI or explaining the role prompt's lower score.
-
-The maintainer keeps evaluation inputs, raw responses, and regression records in the local `evals/` directory. Blind human review, fresh per-case runs, known-issue regression tests, and end-to-end client verification are pending. [Release checklist](RELEASE_CHECKLIST.md) · [Changelog](CHANGELOG.md)
-
-**Growth outcomes with real users have yet to be studied.** Phase 04 measured the quality of assessment responses to fictional cases. The next step is a voluntary pilot that records how participants worked before the exercise, what they actually did, and whether they can apply the method independently in another situation. [Growth pilot and follow-up template (Chinese)](docs/growth-outcomes-pilot.md)
+`v0.2.0` is a release candidate. The text-based evaluation covered 15 fictional cases across four groups, with a candidate rerun and an initial review of twelve earlier cases. The candidate gave first-turn advice linked to the supplied materials and a way to verify it. Native Windows Codex CLI file loading, public installation, and blind user review are pending. The maintainer keeps raw outputs in the local `evals/` directory. [Release checklist](RELEASE_CHECKLIST.md) · [Changelog](CHANGELOG.md)
 
 ## Help us learn what supports engineering growth
 

@@ -1,4 +1,18 @@
-# SkillHub 提交资料 · v0.1.0
+# SkillHub 提交资料
+
+## v0.2.0 候选版
+
+候选 slug 沿用 `studyllm-resume-java-mentor`。上架摘要描述从 Java 简历、项目代码或成长困惑发现可验证的工程实践机会，安装包内提供零材料演示。
+
+```sh
+python scripts/stage_skillhub.py dist/v0.2.0
+```
+
+预检前核对 `SKILL.md` 的两个版本字段、完整 `references/`、`assets/demos/crud-developer.md` 与许可证。单独安装暂存包后验证 Demo，再按发布时的官方规范运行 CLI 预检。平台实际 slug、维护者提交权限及审核状态分别核对。[发布检查清单](../RELEASE_CHECKLIST.md)
+
+2026-12-06 用 SkillHub CLI `2026.8.5` 对最终本地候选包运行 `--dry-run`，`studyllm-resume-java-mentor@0.2.0` 预检通过。实际平台提交与审核待发布验收。
+
+## v0.1.0 历史记录
 
 本清单按腾讯 SkillHub（`skillhub.cn`）在 2026-12-05 提供的 CLI 发布说明准备。官方要求提交目录根部有合法的 `SKILL.md`，头部包含 `slug`、`version`、`displayName`。`slug` 为 2–128 字符的 kebab-case，版本使用 SemVer。建议同时填写摘要、描述、标签、许可证和主页。平台公开前还会审核。 [官方发布规范](https://skillhub.cn/ai/release.md) · [官方使用指南](https://skillhub.cn/tutorials)
 

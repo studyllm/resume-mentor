@@ -40,7 +40,7 @@ def main() -> None:
         "slug": args.slug,
         "version": version[1],
         "displayName": "Resume Mentor · AI Java 工程师成长导师",
-        "summary": "从真实 Java 后端经历出发，诊断工程成长瓶颈并制定一项可验证的实践任务。",
+        "summary": "从 Java 简历、项目代码或成长困惑发现工程实践机会，并用可验证的任务促进成长。",
         "tags": ["java", "backend", "career-development"],
         "homepage": "https://github.com/studyllm/resume-mentor",
     }
