@@ -1,0 +1,285 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Resume Mentor résumé v1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "parse_status": {
+      "enum": [
+        "complete",
+        "partial",
+        "unavailable"
+      ]
+    },
+    "work_experiences": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/work_experience"
+      }
+    },
+    "projects": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/project"
+      }
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/skill"
+      }
+    },
+    "education": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/education"
+      }
+    },
+    "parse_notes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/text"
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "parse_status",
+    "work_experiences",
+    "projects",
+    "skills",
+    "education",
+    "parse_notes"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "parse_status": {
+            "const": "unavailable"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "work_experiences": {
+            "maxItems": 0
+          },
+          "projects": {
+            "maxItems": 0
+          },
+          "skills": {
+            "maxItems": 0
+          },
+          "education": {
+            "maxItems": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "parse_status": {
+            "enum": [
+              "partial",
+              "unavailable"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parse_notes": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "optional_text": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "text_list": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/text"
+      }
+    },
+    "work_experience": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^work-[1-9][0-9]*$"
+        },
+        "source_ref": {
+          "$ref": "#/$defs/text"
+        },
+        "organization": {
+          "$ref": "#/$defs/optional_text"
+        },
+        "position": {
+          "$ref": "#/$defs/optional_text"
+        },
+        "start_date": {
+          "$ref": "#/$defs/optional_text"
+        },
+        "end_date": {
+          "$ref": "#/$defs/optional_text"
+        },
+        "responsibilities": {
+          "$ref": "#/$defs/text_list"
+        }
+      },
+      "required": [
+        "id",
+        "source_ref",
+        "organization",
+        "position",
+        "start_date",
+        "end_date",
+        "responsibilities"
+      ],
+      "additionalProperties": false
+    },
+    "project": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^project-[1-9][0-9]*$"
+        },
+        "source_ref": {
+          "$ref": "#/$defs/text"
+        },
+        "name": {
+          "$ref": "#/$defs/optional_text"
+        },
+        "role": {
+          "$ref": "#/$defs/optional_text"
+        },
+        "start_date": {
+          "$ref": "#/$defs/optional_text"
+        },
+        "end_date": {
+          "$ref": "#/$defs/optional_text"
+        },
+        "technologies": {
+          "$ref": "#/$defs/text_list"
+        },
+        "actions": {
+          "$ref": "#/$defs/text_list"
+        },
+        "outcomes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/outcome"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "source_ref",
+        "name",
+        "role",
+        "start_date",
+        "end_date",
+        "technologies",
+        "actions",
+        "outcomes"
+      ],
+      "additionalProperties": false
+    },
+    "outcome": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "$ref": "#/$defs/text"
+        },
+        "attribution": {
+          "enum": [
+            "personal",
+            "team",
+            "unknown"
+          ]
+        }
+      },
+      "required": [
+        "description",
+        "attribution"
+      ],
+      "additionalProperties": false
+    },
+    "skill": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^skill-[1-9][0-9]*$"
+        },
+        "source_ref": {
+          "$ref": "#/$defs/text"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "id",
+        "source_ref",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "education": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^education-[1-9][0-9]*$"
+        },
+        "source_ref": {
+          "$ref": "#/$defs/text"
+        },
+        "school": {
+          "$ref": "#/$defs/optional_text"
+        },
+        "field_of_study": {
+          "$ref": "#/$defs/optional_text"
+        },
+        "degree": {
+          "$ref": "#/$defs/optional_text"
+        },
+        "start_date": {
+          "$ref": "#/$defs/optional_text"
+        },
+        "end_date": {
+          "$ref": "#/$defs/optional_text"
+        }
+      },
+      "required": [
+        "id",
+        "source_ref",
+        "school",
+        "field_of_study",
+        "degree",
+        "start_date",
+        "end_date"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

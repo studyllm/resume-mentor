@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "parse_status": "complete",
+  "work_experiences": [
+    {
+      "id": "work-1",
+      "source_ref": "工作经历，第 1 条",
+      "organization": "示例软件团队",
+      "position": "Java 后端开发工程师",
+      "start_date": "2022 年",
+      "end_date": "至今",
+      "responsibilities": [
+        "负责订单和经营报表服务的日常交付"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "project-1",
+      "source_ref": "项目经历 / 企业订单系统",
+      "name": "企业订单系统",
+      "role": "负责 Java 订单创建、取消接口和订单列表查询",
+      "start_date": null,
+      "end_date": null,
+      "technologies": [
+        "Spring Boot",
+        "MyBatis",
+        "MySQL"
+      ],
+      "actions": [
+        "与库存模块同事确认取消订单需要恢复预留库存",
+        "实现取消接口"
+      ],
+      "outcomes": [
+        {
+          "description": "测试同事验证了正常取消和已发货订单无法取消",
+          "attribution": "team"
+        }
+      ]
+    },
+    {
+      "id": "project-2",
+      "source_ref": "项目经历 / 经营报表",
+      "name": "经营报表",
+      "role": "负责按日期和渠道筛选数据及 CSV 导出",
+      "start_date": null,
+      "end_date": null,
+      "technologies": [],
+      "actions": [
+        "实现 CSV 导出",
+        "与运营同事核对三个指定样本的字段和统计口径"
+      ],
+      "outcomes": []
+    }
+  ],
+  "skills": [
+    {
+      "id": "skill-1",
+      "source_ref": "技能，第 1 条",
+      "name": "Java"
+    },
+    {
+      "id": "skill-2",
+      "source_ref": "技能，第 1 条",
+      "name": "SQL"
+    }
+  ],
+  "education": [
+    {
+      "id": "education-1",
+      "source_ref": "教育经历，第 1 条",
+      "school": "示例大学",
+      "field_of_study": "软件工程",
+      "degree": "学士",
+      "start_date": "2018 年",
+      "end_date": "2022 年"
+    }
+  ],
+  "parse_notes": []
+}

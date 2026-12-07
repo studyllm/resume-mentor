@@ -1,6 +1,6 @@
 # Java 后端长期能力地图
 
-这张地图用于规划长期发展和选择实践方向。当前版本的 Skill 用三项通用工程思维能力复盘一段真实 Java 后端经历。其余领域是长期研究方向，现阶段可帮助理解具体问题。每个领域的诊断标准需要用真实项目行为、反例和可复现案例逐步验证。 [当前诊断标准](../skills/resume-java-mentor/references/competency-model.md) · [产品范围](product-scope.md)
+这张地图用于解释不同经历可以提供什么证据。v0.3.0 的简历快速诊断用四个领域观察可见材料中的具体行为。更细的领域标准需要用真实项目行为、反例和可复现案例逐步验证。 [简历诊断规则](../skills/resume-java-mentor/references/resume-analysis.md) · [产品范围](product-scope.md)
 
 | 领域 | 可以积累什么 | 可以从什么项目证据入手 | 判断边界 |
 | --- | --- | --- | --- |

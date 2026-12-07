@@ -1,5 +1,15 @@
 # SkillHub 提交资料
 
+## v0.3.0 候选版
+
+沿用候选 slug `studyllm-resume-java-mentor`。摘要聚焦整份 Java 后端简历、结构化数据和快速诊断。
+
+```sh
+python scripts/stage_skillhub.py dist/v0.3.0
+```
+
+暂存后核对两个版本字段、MIT 许可证、[简历 Schema](../skills/resume-java-mentor/references/resume-v1.schema.json)、[虚构简历](../skills/resume-java-mentor/assets/demos/sample-resume.md)和[完整 JSON](../skills/resume-java-mentor/assets/demos/sample-resume.v1.json)。平台预检和提交状态见[发布清单](../RELEASE_CHECKLIST.md)。
+
 ## v0.2.0 候选版
 
 候选 slug 沿用 `studyllm-resume-java-mentor`。上架摘要描述从 Java 简历、项目代码或成长困惑发现可验证的工程实践机会，安装包内提供零材料演示。
